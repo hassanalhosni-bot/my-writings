@@ -1,5 +1,5 @@
 <article class="card">
-  <a href="{{ p.url | url }}">
+  <a href="{{ p.url  }}">
     <h3>{{ p.data.title }}</h3>
     <p class="meta">{{ p.date | arDate }}{% if p.data.section != 'poetry' %} · {{ p.content | readMin }} د قراءة{% endif %}</p>
     <p class="ex">{{ p.content | excerpt(140) }}</p>

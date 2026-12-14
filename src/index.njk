@@ -7,7 +7,7 @@ layout: base.njk
     <p class="tag">{{ site.tagline }}</p>
     {% set latest = collections.all[0] %}
     {% if latest %}
-    <a class="latest" href="{{ latest.url | url }}">
+    <a class="latest" href="{{ latest.url  }}">
       <span>أحدث ما نُشر · {{ (latest.data.section | section).name }}</span>
       <strong>{{ latest.data.title }}</strong>
     </a>
@@ -51,10 +51,10 @@ layout: base.njk
 <section class="band shelves">
   {% for s in site.sections %}
   <div class="shelf">
-    <h2><a href="{{ ('/' + s.key + '/') | url }}">{{ s.name }}</a></h2>
+    <h2><a href="{{ ('/' + s.key + '/') }}">{{ s.name }}</a></h2>
     <p class="blurb">{{ s.blurb }}</p>
     {% for p in collections[s.key] | head(3) %}{% include "card.njk" %}{% else %}<p class="empty">قريبًا.</p>{% endfor %}
-    <a class="more" href="{{ ('/' + s.key + '/') | url }}">كل {{ s.name }} ←</a>
+    <a class="more" href="{{ ('/' + s.key + '/') }}">كل {{ s.name }} ←</a>
   </div>
   {% endfor %}
 </section>

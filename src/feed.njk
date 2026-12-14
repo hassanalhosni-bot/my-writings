@@ -1,0 +1,24 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>{{ site.title }}</title>
+<link>{{ site.url }}/</link>
+<atom:link href="{{ site.url }}/feed.xml" rel="self" type="application/rss+xml"/>
+<description>{{ site.tagline }}</description>
+<language>ar</language>
+{%- for p in collections.all | head(20) %}
+<item>
+<title>{{ p.data.title }}</title>
+<link>{{ site.url }}{{ p.url }}</link>
+<guid>{{ site.url }}{{ p.url }}</guid>
+<pubDate>{{ p.date | rfc822 }}</pubDate>
+<category>{{ (p.data.section | section).name }}</category>
+<description><![CDATA[{{ (p.content | verses) if p.data.section == 'poetry' else p.content }}]]></description>
+</item>
+{%- endfor %}
+</channel>
+</rss>

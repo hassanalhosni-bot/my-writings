@@ -1,4 +1,4 @@
-import { feedPlugin } from "@11ty/eleventy-plugin-rss";
+import { HtmlBasePlugin } from "@11ty/eleventy";
 import fs from "node:fs";
 
 const site = JSON.parse(fs.readFileSync("src/_data/site.json", "utf8"));
@@ -42,12 +42,8 @@ export default function (cfg) {
     Math.max(1, Math.round(html.replace(/<[^>]+>/g, " ").split(/\s+/).length / 180))
   );
 
-  cfg.addPlugin(feedPlugin, {
-    type: "rss",
-    outputPath: "/feed.xml",
-    collection: { name: "all", limit: 20 },
-    metadata: { language: "ar", title: site.title, subtitle: site.tagline, base: site.url, author: { name: site.author } },
-  });
+  cfg.addPlugin(HtmlBasePlugin);
+  cfg.addFilter("rfc822", (d) => new Date(d).toUTCString());
 
   return {
     dir: { input: "src", output: "_site" },
