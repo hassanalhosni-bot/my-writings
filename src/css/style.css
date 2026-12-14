@@ -1,0 +1,104 @@
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#170b1a);
+  --ink:light-dark(#1e1420,#f3ebf4);
+  --soft:light-dark(#6b5a6e,#b8a6bb);
+  --line:light-dark(#ece4ee,#2f1f33);
+  --plum:#2e1734;
+  --moon:#f7d98b;
+  --accent:light-dark(#c42a47,#ff6b84);
+  --paper:light-dark(#faf6fb,#21122a);
+  --head:"Aref Ruqaa","Amiri",serif;
+  --verse:"Amiri","Noto Naskh Arabic",serif;
+  --text:"Noto Naskh Arabic","Amiri",serif;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 var(--text);overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.band{padding-block:clamp(28px,5vw,72px);padding-inline:max(5vw,16px)}
+.band>*{max-width:1240px;margin-inline:auto}
+.scroll{overflow-x:auto}
+
+/* الرأس */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap;
+  padding:10px max(5vw,16px);background:var(--plum);color:#fff}
+.brand{font:700 28px/1.2 var(--head);text-decoration:none;color:var(--moon)}
+.top nav{display:flex;gap:4px}
+.top nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-size:16px;color:#f0e4f2}
+.top nav a:hover,.top nav a[aria-current]{background:#ffffff1c;color:#fff}
+.top nav .sub-link{background:var(--moon);color:var(--plum);font-weight:600}
+.top nav .sub-link:hover{background:#fff;color:var(--plum)}
+
+/* البطل */
+.hero{background:linear-gradient(#2e1734,#3a1d42);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center}
+.hero>*{max-width:none;margin:0}
+.hero{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2))}
+.hero h1{font:700 clamp(48px,8vw,92px)/1.1 var(--head);margin:0;color:var(--moon)}
+.tag{font:400 clamp(20px,2.4vw,26px)/1.6 var(--verse);margin:10px 0 28px;color:#eadcef}
+.latest{display:block;text-decoration:none;border-inline-start:3px solid var(--moon);padding:6px 16px;margin-bottom:28px}
+.latest span{display:block;font-size:14px;color:#cdb8d2}
+.latest strong{font:700 26px/1.4 var(--verse)}
+.latest:hover strong{color:var(--moon)}
+.btn{display:inline-block;background:var(--moon);color:var(--plum);text-decoration:none;font-weight:600;padding:12px 26px;border-radius:999px}
+.btn:hover{background:#fff}
+.art{width:100%;max-height:440px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.art{max-height:260px;order:-1}}
+
+/* الأقسام في الرئيسية */
+.shelves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,3vw,44px);max-width:none}
+.shelves>.shelf{max-width:none;margin:0}
+.shelves{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2))}
+.shelf h2{font:700 34px/1.2 var(--head);margin:0}
+.shelf h2 a{text-decoration:none}
+.shelf h2 a:hover{color:var(--accent)}
+.blurb{margin:2px 0 14px;color:var(--soft);border-bottom:2px solid var(--ink);padding-bottom:12px}
+.more{display:inline-block;margin-top:10px;color:var(--accent);text-decoration:none;font-weight:600}
+
+/* البطاقات */
+.card a{display:block;text-decoration:none;padding:16px 0;border-bottom:1px solid var(--line)}
+.card h3{font:700 23px/1.4 var(--verse);margin:0}
+.card a:hover h3{color:var(--accent)}
+.meta{font-size:14px;color:var(--soft);margin:2px 0 6px}
+.ex{margin:0;color:var(--soft);font-size:16px;line-height:1.8}
+.empty{color:var(--soft)}
+
+/* صفحة القسم */
+.sec-head{background:var(--paper);border-bottom:1px solid var(--line)}
+.sec-head h1{font:700 clamp(44px,7vw,72px)/1.1 var(--head);margin:0}
+.sec-head p{margin:6px auto 0;color:var(--soft)}
+.list>*{max-width:760px}
+
+/* النص */
+.post{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,80px) 16px}
+.post-head{text-align:center;margin-bottom:36px}
+.kicker{color:var(--accent);text-decoration:none;font-weight:600}
+.post h1{font:700 clamp(36px,6vw,56px)/1.2 var(--head);margin:6px 0}
+.body{font-size:clamp(18px,1.4vw,20px);line-height:2}
+.body h2{font:700 26px/1.4 var(--verse);margin:36px 0 8px}
+.body em{color:var(--soft);font-size:.85em}
+.body blockquote{margin:24px 0;padding-inline-start:20px;border-inline-start:3px solid var(--accent);font-family:var(--verse)}
+
+/* الشعر */
+.poetry .body{font-family:var(--verse);font-size:clamp(20px,2vw,24px);text-align:center}
+.stanza{margin:0 0 1.6em}
+.stanza .line{display:block}
+.stanza .bayt{display:grid;grid-template-columns:1fr 1fr;gap:2.5em;text-align:center;margin-bottom:.4em}
+@media(max-width:560px){.stanza .bayt{grid-template-columns:1fr;gap:0;margin-bottom:.9em}}
+
+/* الاشتراك */
+.subscribe{background:var(--moon);color:var(--plum)}
+.sub-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-items:center}
+.sub-in h2{font:700 clamp(32px,4vw,46px)/1.2 var(--head);margin:0;grid-column:1}
+.sub-in p{margin:0;grid-column:1;font-size:17px}
+.sub-form{grid-column:2;grid-row:1/3;display:flex;gap:8px;flex-wrap:wrap}
+.sub-form input{flex:1 1 220px;font:16px var(--text);padding:12px 18px;min-height:50px;border:2px solid var(--plum);border-radius:999px;background:#fff;color:#1e1420;text-align:right}
+.sub-form button{min-height:50px;padding:0 30px;border:0;border-radius:999px;background:var(--plum);color:#fff;font:600 17px var(--text);cursor:pointer}
+.sub-form button:hover{background:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:760px){.sub-in{grid-template-columns:1fr}.sub-form{grid-column:1;grid-row:auto}}
+
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:22px max(5vw,16px);background:var(--plum);color:#cdb8d2;font-size:14px}

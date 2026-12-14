@@ -1,0 +1,5 @@
+{
+  "layout": "post.njk",
+  "section": "poetry",
+  "permalink": "/poetry/{{ page.fileSlug }}/"
+}

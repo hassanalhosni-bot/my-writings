@@ -1,0 +1,13 @@
+{
+  "title": "دفتر الحبر",
+  "tagline": "شعرٌ وقصصٌ وكتاباتٌ تُكتب على مهل",
+  "author": "اسمك هنا",
+  "description": "مدوّنة أدبية شخصية: شعر، قصة قصيرة، وكتابات عامة.",
+  "url": "https://example.com",
+  "buttondown": "YOUR_BUTTONDOWN_USERNAME",
+  "sections": [
+    { "key": "poetry",  "name": "الشعر",        "blurb": "قصائد وأبيات" },
+    { "key": "stories", "name": "القصة القصيرة", "blurb": "حكايات قصيرة" },
+    { "key": "essays",  "name": "كتابات عامة",   "blurb": "تأملات ومقالات" }
+  ]
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ (content | excerpt(150)) if title else site.description }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | url }}">
+<link rel="icon" href="{{ '/favicon.svg' | url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/css/style.css' | url }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ '/' | url }}">{{ site.title }}</a>
+  <nav class="scroll">
+    {% for s in site.sections %}<a href="{{ ('/' + s.key + '/') | url }}"{% if page.url.startsWith('/' + s.key + '/') %} aria-current="page"{% endif %}>{{ s.name }}</a>{% endfor %}
+    <a href="{{ '/about/' | url }}">عنّي</a>
+    <a class="sub-link" href="#subscribe">اشترك</a>
+  </nav>
+</header>
+<main>
+{{ content | safe }}
+</main>
+{% include "subscribe.njk" %}
+<footer class="foot">
+  <span>© {{ site.author }} — جميع النصوص محفوظة لكاتبها</span>
+  <a href="{{ '/feed.xml' | url }}">خلاصة RSS</a>
+</footer>
+</body>
+</html>

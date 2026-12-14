@@ -1,0 +1,5 @@
+{
+  "layout": "post.njk",
+  "section": "stories",
+  "permalink": "/stories/{{ page.fileSlug }}/"
+}

@@ -1,0 +1,11 @@
+---
+layout: base.njk
+---
+{% set sec = section | section %}
+<section class="band sec-head">
+  <h1>{{ sec.name }}</h1>
+  <p>{{ sec.blurb }} — {{ collections[section].length }} نصًّا منشورًا</p>
+</section>
+<section class="band list">
+  {% for p in collections[section] %}{% include "card.njk" %}{% else %}<p class="empty">لا نصوص هنا بعد.</p>{% endfor %}
+</section>

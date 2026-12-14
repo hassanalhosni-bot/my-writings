@@ -1,0 +1,14 @@
+---
+layout: base.njk
+---
+{% set sec = section | section %}
+<article class="post {{ section }}">
+  <header class="post-head">
+    <a class="kicker" href="{{ ('/' + section + '/') | url }}">{{ sec.name }}</a>
+    <h1>{{ title }}</h1>
+    <p class="meta">{{ page.date | arDate }}{% if section != 'poetry' %} · {{ content | readMin }} دقائق قراءة{% endif %}</p>
+  </header>
+  <div class="body">
+    {% if section == 'poetry' %}{{ content | verses | safe }}{% else %}{{ content | safe }}{% endif %}
+  </div>
+</article>

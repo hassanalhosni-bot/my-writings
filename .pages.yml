@@ -1,0 +1,47 @@
+# لوحة تحرير سهلة عبر https://app.pagescms.org — تكتب وتنشر من المتصفح دون لمس الكود
+media: src/media
+content:
+  - name: poetry
+    label: الشعر
+    type: collection
+    path: src/poetry
+    filename: "{year}-{month}-{day}-{primary}.md"
+    exclude: [index.njk, poetry.json]
+    view: { fields: [title, date] }
+    fields: &f
+      - { name: title, label: العنوان, type: string, required: true }
+      - { name: date, label: التاريخ, type: date }
+      - { name: draft, label: مسودة (لا تُنشر), type: boolean }
+      - { name: body, label: النص, type: text }
+  - name: stories
+    label: القصة القصيرة
+    type: collection
+    path: src/stories
+    filename: "{year}-{month}-{day}-{primary}.md"
+    exclude: [index.njk, stories.json]
+    view: { fields: [title, date] }
+    fields: *f
+  - name: essays
+    label: كتابات عامة
+    type: collection
+    path: src/essays
+    filename: "{year}-{month}-{day}-{primary}.md"
+    exclude: [index.njk, essays.json]
+    view: { fields: [title, date] }
+    fields: *f
+  - name: about
+    label: صفحة عنّي
+    type: file
+    path: src/about.md
+  - name: site
+    label: إعدادات الموقع
+    type: file
+    path: src/_data/site.json
+    format: json
+    fields:
+      - { name: title, label: اسم الموقع, type: string }
+      - { name: tagline, label: الشعار, type: string }
+      - { name: author, label: اسم الكاتب, type: string }
+      - { name: description, label: الوصف, type: string }
+      - { name: url, label: رابط الموقع, type: string }
+      - { name: buttondown, label: اسم المستخدم في Buttondown, type: string }
